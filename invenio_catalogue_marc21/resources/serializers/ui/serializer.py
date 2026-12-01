@@ -22,3 +22,12 @@ class Marc21CatalogueUIJSONSerializer(MarshmallowSerializer):
             object_schema_cls=Marc21CatalogueUISchema,
             list_schema_cls=BaseListSchema,
         )
+
+    def dump_obj(self, obj: dict) -> dict:
+        """Dump the object using object schema class.
+
+        Move metadata-key-value pair out of ui-key.
+        """
+        ret = self.object_schema.dump(obj)
+        ret["metadata"] = ret["ui"].pop("metadata", None)
+        return ret
